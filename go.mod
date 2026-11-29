@@ -3,8 +3,8 @@ module github.com/chromedp/examples
 go 1.27
 
 require (
-	github.com/chromedp/cdproto v0.160.4
-	github.com/chromedp/chromedp v0.24.0
+	github.com/chromedp/cdproto v0.160.12
+	github.com/chromedp/chromedp v0.24.1
 	github.com/chromedp/termcast v0.3.0
 	github.com/kenshaw/rasterm v0.3.1
 	github.com/oschwald/geoip2-golang/v2 v2.5.0
