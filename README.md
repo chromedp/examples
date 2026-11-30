@@ -1,8 +1,18 @@
-# About chromedp examples
+<div align="center">
+  <img src="https://raw.githubusercontent.com/chromedp/logo/main/chromedp.svg" alt="chromedp logo" height="120">
+</div>
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/chromedp/logo/main/chromedp.svg" alt="chromedp logo" width="160">
-</p>
+<div align="center">
+  <a href="https://chromedp.dev" title="Documentation">Documentation</a> |
+  <a href="#build-and-run" title="Build and run">Build and run</a> |
+  <a href="#the-programs" title="The programs">The programs</a> |
+  <a href="#draw-the-page-in-the-terminal" title="Draw the page in the terminal">Draw the page in the terminal</a> |
+  <a href="#verification" title="Verification">Verification</a> |
+  <a href="https://github.com/chromedp/examples/releases" title="Releases">Releases</a> |
+  <a href="#questions-bugs-and-changes" title="Questions">Questions</a>
+</div>
+
+<br/>
 
 This repository holds 46 example programs for [`chromedp`][1], a Go package that
 drives Chrome through the Chrome DevTools Protocol. The package documentation
