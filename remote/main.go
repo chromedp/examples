@@ -114,7 +114,9 @@ func run(ctx context.Context, tc *termstream.Flags, verbose bool, urlstr, nav st
 	// run the actions. The first action connects to the browser, so a
 	// connection error shows up here.
 	if err := chromedp.Do(ctx, chromedp.Navigate(nav)); err != nil {
-		return fmt.Errorf("connecting to the browser at %s and navigating to %s: %w\n\n%s", urlstr, nav, err, startHelp)
+		// The error does not show urlstr, because the address of a hosted
+		// service can hold a token.
+		return fmt.Errorf("connecting to the browser and navigating to %s: %w\n\n%s", nav, err, startHelp)
 	}
 	// Wait until the body has a node, and wait the extra time if the flag -d
 	// asks for it.
