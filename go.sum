@@ -4,8 +4,8 @@ github.com/acarl005/stripansi v0.0.0-20180116102854-5a71ef0e047d h1:licZJFw2RwpH
 github.com/acarl005/stripansi v0.0.0-20180116102854-5a71ef0e047d/go.mod h1:asat636LX7Bqt5lYEZ27JNDcqxfjdBQuJ/MM4CN/Lzo=
 github.com/chromedp/cdproto v0.160.12 h1:fwTiBVrjGGVAUo2YDqdbfwYnKqpGcUXvy6e2aMfWwHQ=
 github.com/chromedp/cdproto v0.160.12/go.mod h1:h68JaIuFr9o3yiayxEYhBdvaxgYO3shDrPSYhNlyfu0=
-github.com/chromedp/chromedp v0.24.4 h1:P05pKfCLBPQN7uM877+HyYS2ZZCIo8QrLsXNLjO9KPY=
-github.com/chromedp/chromedp v0.24.4/go.mod h1:o9EBg6rB57R25JMXR6QMIHdik4D2hiMXM0bZae58RIk=
+github.com/chromedp/chromedp v0.24.6 h1:w7oBXJ0OUJ/3175vXdRkDXQDHRvieCCRJkBa24XEtVE=
+github.com/chromedp/chromedp v0.24.6/go.mod h1:o9EBg6rB57R25JMXR6QMIHdik4D2hiMXM0bZae58RIk=
 github.com/chromedp/termcast v0.3.0 h1:+oPlzTnKXgfBv3ZiHouEwNGhjbgh94y8He2EWtV2MhQ=
 github.com/chromedp/termcast v0.3.0/go.mod h1:KnrZmSqC6wSgCtOsGCvME32OC/q47ql6z4hD1ngtCbY=
 github.com/clipperhouse/uax29/v2 v2.7.0 h1:+gs4oBZ2gPfVrKPthwbMzWZDaAFPGYK72F0NJv2v7Vk=
