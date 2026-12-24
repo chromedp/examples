@@ -93,7 +93,7 @@ func main() {
 // travelSubtree shows how to make chromedp populate the subtree of a node.
 //
 // Users ask why node.Children is empty while node.ChildNodeCount is greater
-// than 0. In the issue below, @mvdan explains that chromedp gets nodes from the
+// than 0. The issue below explains that chromedp gets nodes from the
 // browser only on demand. A program that holds the whole DOM tree in memory
 // uses much more CPU and memory. chromedp.FromNode retrieves the child nodes.
 // This example shows an easier way to travel a subtree of the DOM.
