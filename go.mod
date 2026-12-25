@@ -4,7 +4,7 @@ go 1.27
 
 require (
 	github.com/chromedp/cdproto v0.162.7
-	github.com/chromedp/chromedp v0.24.9
+	github.com/chromedp/chromedp v0.25.0
 	github.com/chromedp/termcast v0.3.0
 	github.com/kenshaw/rasterm v0.3.1
 	github.com/oschwald/geoip2-golang/v2 v2.5.0

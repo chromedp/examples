@@ -14,7 +14,7 @@
 
 <br/>
 
-This repository holds 46 example programs for [`chromedp`][1], a Go package that
+This repository holds 47 example programs for [`chromedp`][1], a Go package that
 drives Chrome through the Chrome DevTools Protocol. The package documentation
 has small examples that are self-contained. These programs are larger. Only the
 program `fast` needs the internet. The program `extension` needs the files of
@@ -26,7 +26,7 @@ port, unless you use its flag `-start`.
 [![Releases][release-status]][releases]
 [![Discord Discussion][discord-status]][discord]
 
-The programs use the typed API of `chromedp` v0.24.9 and `cdproto` v0.162.7.
+The programs use the typed API of `chromedp` v0.25.0 and `cdproto` v0.162.7.
 The file `docs/API.md` in the `chromedp` repository shows the old code and the
 new code side by side. The file `docs/MIGRATION.md` in the same folder lists
 every name that changed. See
@@ -35,14 +35,14 @@ every name that changed. See
 ## Build and run
 
 The module needs Go 1.27. The packages `chromedp`, `cdproto` and `termcast` need
-only Go 1.25 or later. The module requires `chromedp` v0.24.9, `cdproto` v0.162.7
+only Go 1.25 or later. The module requires `chromedp` v0.25.0, `cdproto` v0.162.7
 and `termcast` v0.3.0, and Go downloads them when you build a program. The
 programs use the package `chromedp/remote`, which is part of `chromedp`, for the
 flag `-visible`, which keeps the browser open, and for the `remote` program.
 They use `termcast` for the flag `-visible-on-terminal`.
 
-The tags of this repository follow the tags of `chromedp`. The tag `v0.24.0` holds
-programs that use `chromedp` v0.24, and a tag such as `v0.24.1` is a later change in
+The tags of this repository follow the tags of `chromedp`. The tag `v0.25.0` holds
+programs that use `chromedp` v0.25, and a tag such as `v0.25.1` is a later change in
 this repository.
 
 `chromedp` starts the browser. It finds Chrome or Chromium on the `PATH`. If
@@ -103,6 +103,7 @@ directory of their flag `-out`.
 <!-- START EXAMPLES -->
 | Example                           | Description                                                                                                                              |
 |-----------------------------------|------------------------------------------------------------------------------------------------------------------------------------------|
+| [childtargets](/childtargets)     | change a cross-site iframe before Chrome runs it                                                                                         |
 | [click](/click)                   | use a selector to click on an element                                                                                                    |
 | [console](/console)               | read the console of a page and its uncaught exceptions with chromedp                                                                     |
 | [contexts](/contexts)             | see the JavaScript contexts that a tab already has, with chromedp                                                                        |
@@ -174,7 +175,7 @@ terminals, it clears the terminal at each redraw. It holds the log lines and
 the results of the program, and prints them after the final frame. The flag does not
 work with `-v`, and it stops with an error when the terminal has no graphics.
 The programs `tabs`, `popups`, `workers`, `multi`, `session`, `screencast`,
-`pdfstream`, `har` and `rawcall` do not have the flag. The program `termcast`
+`pdfstream`, `har`, `rawcall` and `childtargets` do not have the flag. The program `termcast`
 has the flag `-fps` and not the two flags. It shows how to use the package in
 your own code, with no helper of this repository. The other programs define the
 two flags with the package `internal/termstream`. It plays an animated SVG and streams it to the terminal.
@@ -197,6 +198,7 @@ because they need a live site that can change. No program was run with the flag
 
 | Example         | Needs                            | Result with the current API                       | Checked           |
 |-----------------|----------------------------------|---------------------------------------------------|-------------------|
+| childtargets    | offline                          | works                                             | run on 2026-12-25 |
 | click           | offline                          | works                                             | run on 2026-10-04 |
 | console         | offline                          | works                                             | run on 2026-10-04 |
 | contexts        | offline                          | works                                             | run on 2026-11-06 |

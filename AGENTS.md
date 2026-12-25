@@ -1,12 +1,12 @@
 # chromedp examples
 
-This repository holds 46 example programs for `chromedp`, a Go package that
+This repository holds 47 example programs for `chromedp`, a Go package that
 drives Chrome through the Chrome DevTools Protocol. The programs are larger
 than the examples in the package documentation. They show how to solve a task
 with `chromedp`: click an element, download a file, emulate a device, use a
 proxy and more. The module is `github.com/chromedp/examples`.
 
-The programs use the typed API of `chromedp` v0.24.9 and `cdproto` v0.162.7. See
+The programs use the typed API of `chromedp` v0.25.0 and `cdproto` v0.162.7. See
 `docs/decisions/2026-10-03-the-programs-use-the-new-typed-api.md`.
 
 ## Standing rules
@@ -94,14 +94,14 @@ you trust it, because a later decision can amend or replace it.
     the browser starts. After the stream starts, call `termstream.Fatal(s, err)`
     and not `log.Fatal`, and send the results through `s.LogWriter()`. The
     flag does not work with `-v`. The programs `tabs`, `popups`, `workers`, `multi`, `session`,
-    `screencast`, `pdfstream`, `har`, `rawcall` and `termcast` do not
+    `screencast`, `pdfstream`, `har`, `rawcall`, `childtargets` and `termcast` do not
     have the flag.
 
 ## Layout
 
 | Path | Holds |
 | --- | --- |
-| `<name>/main.go` | one example program, for each of the 46 programs |
+| `<name>/main.go` | one example program, for each of the 47 programs |
 | `forecast/hl.json` | the language codes that `forecast` embeds |
 | `geoip/GeoLite2-City.mmdb` | the IP database that `geoip` embeds |
 | `geoip/README.md`, `multi/README.md`, `remote/README.md` | the usage notes of the program |
@@ -133,7 +133,7 @@ Add `-v` to any program to print the protocol messages. Add `-visible` to show
 the browser window and leave it open. The variable `CHROMEDP_VISIBLEWINDOW=1`
 shows the window with no flag. A visible window needs a display.
 
-Go downloads `chromedp` v0.24.9, `cdproto` v0.162.7 and `termcast` v0.3.0 when it
+Go downloads `chromedp` v0.25.0, `cdproto` v0.162.7 and `termcast` v0.3.0 when it
 builds a program. The package `chromedp/remote` is part of `chromedp`. Do not edit `go.mod` or `go.sum`
 unless the maintainer asks.
 
@@ -148,7 +148,7 @@ PATH=$TMP:$PATH go run ./<name>
 ## Verify an offline program
 
 Every program except `fast` and `distrust` runs offline. These programs print an output that
-you can compare with the table that follows: `console`, `contexts`, `cookie`, `dialogs`,
+you can compare with the table that follows: `childtargets`, `console`, `contexts`, `cookie`, `dialogs`,
 `dragdrop`, `eventsiter`, `exposefunc`, `frames`, `har`, `headers`, `intercept`,
 `keys`, `multi`, `pdfoptions`, `pdfstream`, `popups`, `proxy`, `rawcall`,
 `screencast`, `selectors`, `session`, `structeval`, `subtree`, `timeline`,
@@ -160,6 +160,7 @@ that has no display.
 
 | Program | Expected output |
 | --- | --- |
+| `childtargets` | `without WithChildTargets:` and five lines, where the page has `tab-agent` and the script, the image and the worker of the iframe have the User-Agent of the browser. Then `with WithChildTargets:`, one line for a paused `iframe` and one for a paused `worker`, and the five lines again, where the script, the image and the worker of the iframe have `iframe-agent` |
 | `console` | the heading `all the messages:` with the messages in order. Each one has a line with its type and text and a line with its place. They are `log page loaded version 3`, `log user {name: "Ada", age: 36}`, a `warning`, an `error` with `code 7`, the `error` of the missing image with `[network]`, the exception `Uncaught Error: boom` with two `stack:` lines, the exception `Uncaught (in promise) Error: nobody handles this` and `log end of the run`. Then the heading `only the errors and the exceptions:` with the missing image and the two exceptions again, then `stopped: context deadline exceeded` |
 | `contexts` | `WithListener saw 3 JavaScript contexts of the tab:` and three numbered lines, the default context of the top frame and two of an iframe, then `Listen after the attach saw 0 of them` and `the browser detached the tab, and Detached closed` |
 | `cookie` | the log lines `server received cookie 0: cookie1=value1` and `cookie 1: cookie2=value2`, each one twice, then two `chrome cookie` lines and `chrome received cookies` |
@@ -254,8 +255,8 @@ night at 05:17 UTC against the newest `main` of `chromedp` and of `chromedp/remo
 and the newest `cdproto`. Neither runs a program, because `fast` reads a live
 website and a site can change. Do not add a test that runs a program in CI.
 
-The tags follow `chromedp`. The tag `v0.24.x` holds programs that use `chromedp`
-v0.24.x, and the patch number counts the changes of this repository. See
+The tags follow `chromedp`. The tag `v0.25.x` holds programs that use `chromedp`
+v0.25.x, and the patch number counts the changes of this repository. See
 `docs/decisions/2026-10-04-the-examples-follow-the-chromedp-version.md`. Do not
 create a tag. The maintainer does.
 
