@@ -26,7 +26,7 @@ port, unless you use its flag `-start`.
 [![Releases][release-status]][releases]
 [![Discord Discussion][discord-status]][discord]
 
-The programs use the typed API of `chromedp` v0.24.1 and `cdproto` v0.160.12.
+The programs use the typed API of `chromedp` v0.24.9 and `cdproto` v0.162.7.
 The file `docs/API.md` in the `chromedp` repository shows the old code and the
 new code side by side. The file `docs/MIGRATION.md` in the same folder lists
 every name that changed. See
@@ -35,7 +35,7 @@ every name that changed. See
 ## Build and run
 
 The module needs Go 1.27. The packages `chromedp`, `cdproto` and `termcast` need
-only Go 1.25 or later. The module requires `chromedp` v0.24.1, `cdproto` v0.160.12
+only Go 1.25 or later. The module requires `chromedp` v0.24.9, `cdproto` v0.162.7
 and `termcast` v0.3.0, and Go downloads them when you build a program. The
 programs use the package `chromedp/remote`, which is part of `chromedp`, for the
 flag `-visible`, which keeps the browser open, and for the `remote` program.
